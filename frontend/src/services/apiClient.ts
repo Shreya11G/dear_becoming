@@ -1,3 +1,25 @@
+const TOKEN_STORAGE_KEY = 'db_auth_token';
+
+export const getAuthToken = (): string | null => {
+  try {
+    return localStorage.getItem(TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+};
+
+export const setAuthToken = (token: string | null) => {
+  try {
+    if (token) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } else {
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage access errors in restricted browser contexts
+  }
+};
+
 // Global callback registered by AuthContext to log out on 401 Unauthorized
 let unauthorizedHandler: (() => void) | null = null;
 
@@ -6,7 +28,7 @@ export const setUnauthorizedHandler = (handler: (() => void) | null) => {
 };
 
 // Empty string in local dev uses Vite's /api proxy; set VITE_API_URL in prod if hosted separately
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
 export interface ApiRequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -20,13 +42,19 @@ export async function apiRequest<T>(
   options: ApiRequestOptions = {}
 ): Promise<T> {
   const { method = 'GET', body, signal, skipUnauthorizedRedirect = false } = options;
+  const token = getAuthToken();
+
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
 
   const response = await fetch(`${API_BASE}${endpoint}`, {
     method,
-    credentials: 'include', // Always send HTTP-only JWT cookie
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    credentials: 'include', // Send HTTP-only JWT cookie when same-site / allowed
+    headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
     signal,
   });

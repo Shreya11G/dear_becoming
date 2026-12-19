@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
-import { setUnauthorizedHandler } from '../services/apiClient';
+import { setAuthToken, setUnauthorizedHandler } from '../services/apiClient';
 import { authService } from '../services/authService';
 import type { UserData } from '../types/auth.types';
 
@@ -30,6 +30,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [userData, setUserData] = useState<UserData | null>(null);
 
   const clearSession = useCallback(() => {
+    setAuthToken(null);
     setIsLoggedin(false);
     setUserData(null);
   }, []);
@@ -84,6 +85,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       try {
         const res = await authService.register({ name, email, password });
         if (res.success && res.userData) {
+          if (res.token) setAuthToken(res.token);
           setUserData(res.userData);
           setIsLoggedin(true);
           toast.success(`Welcome to Dear Becoming, ${res.userData.name}!`);
@@ -102,6 +104,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const res = await authService.login({ email, password });
       if (res.success && res.userData) {
+        if (res.token) setAuthToken(res.token);
         setUserData(res.userData);
         setIsLoggedin(true);
         toast.success(`Welcome back, ${res.userData.name}!`);
