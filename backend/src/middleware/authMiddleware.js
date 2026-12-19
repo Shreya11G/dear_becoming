@@ -1,7 +1,10 @@
 import jwt from 'jsonwebtoken';
 
 export function authMiddleware(req, res, next) {
-  const token = req.cookies?.token;
+  const authHeader = req.headers?.authorization || '';
+  const bearerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const token = req.cookies?.token || bearerToken;
+
   if (!token) {
     return res.status(401).json({ success: false, message: 'Not authorized. Please sign in.' });
   }

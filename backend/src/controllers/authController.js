@@ -6,18 +6,28 @@ import { formatUserData } from '../utils/formatters.js';
 
 const OTP_TTL_MS = 15 * 60 * 1000;
 
-function signAuthCookie(res, userId) {
+function isCrossSiteHttps(req) {
+  return (
+    process.env.NODE_ENV === 'production' ||
+    Boolean(req.secure) ||
+    req.headers['x-forwarded-proto'] === 'https'
+  );
+}
+
+function signAuthCookie(req, res, userId) {
   const token = jwt.sign({ id: userId }, process.env.JWT_SECRET || 'dev_secret_key', {
     expiresIn: '7d',
   });
-  const isProd = process.env.NODE_ENV === 'production';
+  const secureCrossSite = isCrossSiteHttps(req);
 
   res.cookie('token', token, {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    secure: secureCrossSite,
+    sameSite: secureCrossSite ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
+
+  return token;
 }
 
 function generateSixDigitOtp() {
@@ -54,10 +64,11 @@ export async function register(req, res) {
     );
 
     const user = result.rows[0];
-    signAuthCookie(res, user.id);
+    const token = signAuthCookie(req, res, user.id);
 
     return res.status(201).json({
       success: true,
+      token,
       userData: formatUserData(user),
     });
   } catch (error) {
@@ -86,9 +97,10 @@ export async function login(req, res) {
       return res.status(401).json({ success: false, message: 'Invalid email or password.' });
     }
 
-    signAuthCookie(res, user.id);
+    const token = signAuthCookie(req, res, user.id);
     return res.json({
       success: true,
+      token,
       userData: formatUserData(user),
     });
   } catch (error) {
@@ -97,12 +109,12 @@ export async function login(req, res) {
   }
 }
 
-export async function logout(_req, res) {
-  const isProd = process.env.NODE_ENV === 'production';
+export async function logout(req, res) {
+  const secureCrossSite = isCrossSiteHttps(req);
   res.clearCookie('token', {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    secure: secureCrossSite,
+    sameSite: secureCrossSite ? 'none' : 'lax',
   });
   return res.json({ success: true, message: 'Signed out successfully.' });
 }
