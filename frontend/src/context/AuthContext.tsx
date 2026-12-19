@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { toast } from 'react-toastify';
 import { setUnauthorizedHandler } from '../services/apiClient';
 import { authService } from '../services/authService';
-import { UserData } from '../types/auth.types';
+import type { UserData } from '../types/auth.types';
 
 interface AuthContextValue {
   isLoggedin: boolean;
@@ -206,6 +206,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = (): AuthContextValue => {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used inside AuthProvider');

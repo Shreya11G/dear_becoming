@@ -1,4 +1,4 @@
-import { ScheduledTask, ScheduleType } from '../types/planner.types';
+import type { ScheduledTask, ScheduleType } from '../types/planner.types';
 import { apiRequest } from './apiClient';
 
 export interface CreateTaskPayload {

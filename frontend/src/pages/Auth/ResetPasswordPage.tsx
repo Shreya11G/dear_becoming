@@ -20,8 +20,8 @@ export const ResetPasswordPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
 
   // Step 1: Request 6-digit password reset OTP via email
-  const handleSendOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSendOtp = async (e?: React.SyntheticEvent) => {
+    e?.preventDefault();
     if (!isValidEmail(email)) {
       toast.error('Please enter a valid registered email.');
       return;
@@ -32,6 +32,7 @@ export const ResetPasswordPage: React.FC = () => {
       const res = await authService.sendResetOtp(email.trim());
       if (res.success) {
         toast.success(res.message || 'Password reset OTP sent to your email.');
+        setOtpDigits(['', '', '', '', '', '']);
         setStep(2);
       } else {
         toast.error(res.message || 'Could not send reset OTP.');

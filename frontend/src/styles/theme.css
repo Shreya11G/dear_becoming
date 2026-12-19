@@ -25,8 +25,10 @@
   --rose-hover: #db2777;
   --rose-light: #f472b6;
   --rose-pale: #fce7f3;
+  --rose-soft: #fdf2f8;
   --rose-ring: #fbcfe8;
   --lavender-primary: #a78bfa;
+  --lavender-soft: #f5f3ff;
   --lavender-dark: #6d28d9;
   --lavender-border: #ddd6fe;
 
@@ -121,14 +123,16 @@ button {
   font-family: var(--font-display);
 }
 
-.diary-card {
+.diary-card,
+.cute-card {
   background: var(--bg-card);
   border: 1.5px solid var(--border-petal);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
 
-.btn-primary {
+.btn-primary,
+.cute-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -144,17 +148,20 @@ button {
   transition: transform var(--ease-fast), opacity var(--ease-fast), box-shadow var(--ease-fast);
 }
 
-.btn-primary:hover:not(:disabled) {
+.btn-primary:hover:not(:disabled),
+.cute-btn-primary:hover:not(:disabled) {
   transform: translateY(-1px);
   opacity: 0.96;
 }
 
-.btn-primary:disabled {
+.btn-primary:disabled,
+.cute-btn-primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.btn-soft {
+.btn-soft,
+.cute-btn-soft {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -169,12 +176,14 @@ button {
   transition: background var(--ease-fast), transform var(--ease-fast);
 }
 
-.btn-soft:hover:not(:disabled) {
+.btn-soft:hover:not(:disabled),
+.cute-btn-soft:hover:not(:disabled) {
   background: var(--rose-ring);
   transform: translateY(-1px);
 }
 
-.btn-soft:disabled {
+.btn-soft:disabled,
+.cute-btn-soft:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }

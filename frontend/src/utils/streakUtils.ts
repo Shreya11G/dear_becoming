@@ -1,16 +1,21 @@
-import {
+import { SHORT_MONTH_NAMES } from '../constants/dates.constants';
+import type {
   CompletionMap,
   DiaryEntry,
+  MonthBadgeStatus,
   ScheduledTask,
+  StreakBadge,
+  StreakBadgePayload,
   StreakStats,
   TeddyMood,
+  YearBadgeStatus,
 } from '../types/planner.types';
-import { parseDateKey, shiftDateKey } from './dateUtils';
-import { getTasksScheduledForDate } from './scheduleUtils';
+import { formatDateKey, getDaysInMonth, pad2, parseDateKey, shiftDateKey } from './dateUtils';
+import { getTasksForDate } from './scheduleUtils';
 
 // Strict 100% Streak Rule:
 // A day counts ONLY when every scheduled task for that day is completed.
-// For past days where tasks were later archived, preserved completion history still counts.
+// Completed tasks remain committed for that day even if deleted for future schedules.
 export const isDayStreakComplete = (
   dateKey: string,
   tasks: ScheduledTask[],
@@ -18,7 +23,7 @@ export const isDayStreakComplete = (
   todayKey: string
 ): boolean => {
   const doneIds = completions[dateKey] || [];
-  const scheduled = getTasksScheduledForDate(tasks, dateKey);
+  const scheduled = getTasksForDate(tasks, completions, dateKey, todayKey);
 
   if (scheduled.length === 0) {
     return dateKey < todayKey ? doneIds.length > 0 : false;
@@ -33,7 +38,7 @@ export const calculateStreakStats = (
   completions: CompletionMap,
   todayKey: string
 ): StreakStats => {
-  const scheduledToday = getTasksScheduledForDate(tasks, todayKey);
+  const scheduledToday = getTasksForDate(tasks, completions, todayKey, todayKey);
   const todayIds = completions[todayKey] || [];
   const todayDoneCount = scheduledToday.filter((t) => todayIds.includes(t.id)).length;
   const todayTotalCount = scheduledToday.length;
@@ -103,4 +108,111 @@ export const hasDiaryContent = (entry?: DiaryEntry): boolean => {
   return Boolean(
     entry.mood || entry.gratitude.trim() || entry.highlight.trim() || entry.content.trim()
   );
+};
+
+export const getMonthBadgeKey = (year: number, monthIndex: number): string => {
+  return `month:${year}-${pad2(monthIndex + 1)}`;
+};
+
+export const getYearBadgeKey = (year: number): string => {
+  return `year:${year}`;
+};
+
+export const getMonthBadgeLabel = (year: number, monthIndex: number): string => {
+  return `${SHORT_MONTH_NAMES[monthIndex]} ${year}`;
+};
+
+export const getYearBadgeLabel = (year: number): string => {
+  return `${year}`;
+};
+
+export const evaluateYearBadges = (
+  year: number,
+  tasks: ScheduledTask[],
+  completions: CompletionMap,
+  todayKey: string,
+  unlockedBadges: StreakBadge[]
+): {
+  months: MonthBadgeStatus[];
+  yearStatus: YearBadgeStatus;
+  newlyEarned: StreakBadgePayload[];
+} => {
+  const badgeMap = new Map(unlockedBadges.map((b) => [b.badgeKey, b]));
+  const newlyEarned: StreakBadgePayload[] = [];
+  const months: MonthBadgeStatus[] = [];
+
+  let yearCompletedDays = 0;
+  let yearTotalDays = 0;
+
+  for (let m = 0; m < 12; m++) {
+    const totalDays = getDaysInMonth(year, m);
+    let completedDays = 0;
+
+    for (let d = 1; d <= totalDays; d++) {
+      const dateKey = formatDateKey(year, m, d);
+      if (isDayStreakComplete(dateKey, tasks, completions, todayKey)) {
+        completedDays += 1;
+      }
+    }
+
+    yearCompletedDays += completedDays;
+    yearTotalDays += totalDays;
+
+    const badgeKey = getMonthBadgeKey(year, m);
+    const label = getMonthBadgeLabel(year, m);
+    const existing = badgeMap.get(badgeKey);
+    const earnedNow = completedDays === totalDays;
+    const unlocked = Boolean(existing) || earnedNow;
+
+    if (earnedNow && !existing) {
+      newlyEarned.push({
+        badgeKey,
+        badgeType: 'monthly',
+        label,
+        year,
+        month: m,
+      });
+    }
+
+    months.push({
+      badgeKey,
+      label,
+      year,
+      month: m,
+      completedDays,
+      totalDays,
+      unlocked,
+      unlockedAt: existing?.unlockedAt,
+    });
+  }
+
+  const yearKey = getYearBadgeKey(year);
+  const yearLabel = getYearBadgeLabel(year);
+  const existingYear = badgeMap.get(yearKey);
+  const yearEarnedNow = yearTotalDays > 0 && yearCompletedDays === yearTotalDays;
+  const yearUnlocked = Boolean(existingYear) || yearEarnedNow;
+
+  if (yearEarnedNow && !existingYear) {
+    newlyEarned.push({
+      badgeKey: yearKey,
+      badgeType: 'yearly',
+      label: yearLabel,
+      year,
+      month: null,
+    });
+  }
+
+  return {
+    months,
+    yearStatus: {
+      badgeKey: yearKey,
+      label: yearLabel,
+      year,
+      completedDays: yearCompletedDays,
+      totalDays: yearTotalDays,
+      unlocked: yearUnlocked,
+      unlockedAt: existingYear?.unlockedAt,
+    },
+    newlyEarned,
+  };
 };

@@ -1,0 +1,427 @@
+.teddy-card {
+  padding: 20px;
+}
+
+.teddy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.teddy-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.teddy-mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.teddy-mood-pill.sad {
+  background: var(--bg-sky);
+  border: 1px solid var(--sky-border);
+  color: var(--sky-sad);
+}
+
+.teddy-mood-pill.happy {
+  background: var(--rose-pale);
+  border: 1px solid var(--rose-ring);
+  color: var(--rose-hover);
+}
+
+.teddy-mood-pill.celebrate {
+  background: var(--mint-soft);
+  border: 1px solid var(--mint-border);
+  color: var(--mint-dark);
+}
+
+.teddy-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0 8px;
+  min-height: 206px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 50% 54%, #fff7fa 0%, #fff0f6 58%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.teddy-stage.celebrate {
+  background: radial-gradient(circle at 50% 50%, #fef9c3 0%, #fdf2f8 52%, #ecfdf5 100%);
+}
+
+.teddy-stage.sad {
+  background: radial-gradient(circle at 50% 52%, #f0f9ff 0%, #f8fafc 65%, #ffffff 100%);
+}
+
+.teddy-svg {
+  width: 186px;
+  height: 186px;
+  transform-origin: 50% 85%;
+  filter: drop-shadow(0 8px 14px rgba(136, 69, 25, 0.14));
+}
+
+/* Ground shadow synced with teddy bounce/jump */
+.teddy-ground-shadow {
+  transform-origin: 90px 168px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* State animations */
+.teddy-svg.mood-sad .teddy-body-group {
+  animation: teddySadSigh 3.2s ease-in-out infinite;
+  transform-origin: 90px 135px;
+}
+
+.teddy-svg.mood-sad .teddy-head-group {
+  animation: teddySadTilt 3.2s ease-in-out infinite;
+  transform-origin: 90px 92px;
+}
+
+.teddy-svg.mood-happy .teddy-body-group {
+  animation: teddyHappyBob 2.2s ease-in-out infinite;
+  transform-origin: 90px 150px;
+}
+
+.teddy-svg.mood-happy .teddy-head-group {
+  animation: teddyHappyHead 2.2s ease-in-out infinite;
+  transform-origin: 90px 92px;
+}
+
+.teddy-svg.mood-celebrate .teddy-body-group {
+  animation: teddyPlushJump 0.88s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  transform-origin: 90px 162px;
+}
+
+.teddy-svg.mood-celebrate .teddy-ground-shadow {
+  animation: teddyShadowPulse 0.88s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.teddy-svg.mood-celebrate .teddy-arm-left {
+  animation: teddyWaveLeft 0.44s ease-in-out infinite alternate;
+  transform-origin: 55px 104px;
+}
+
+.teddy-svg.mood-celebrate .teddy-arm-right {
+  animation: teddyWaveRight 0.44s ease-in-out infinite alternate;
+  transform-origin: 125px 104px;
+}
+
+.teddy-svg.mood-celebrate .teddy-ear-left {
+  animation: teddyEarWiggleL 0.44s ease-in-out infinite alternate;
+  transform-origin: 56px 50px;
+}
+
+.teddy-svg.mood-celebrate .teddy-ear-right {
+  animation: teddyEarWiggleR 0.44s ease-in-out infinite alternate;
+  transform-origin: 124px 50px;
+}
+
+.teddy-svg.mood-happy .teddy-ear-left {
+  animation: teddyEarWiggleL 1.6s ease-in-out infinite alternate;
+  transform-origin: 56px 50px;
+}
+
+.teddy-svg.mood-happy .teddy-ear-right {
+  animation: teddyEarWiggleR 1.6s ease-in-out infinite alternate;
+  transform-origin: 124px 50px;
+}
+
+.teddy-svg.is-hopping .teddy-body-group {
+  animation: teddyHop 0.48s ease-out;
+  transform-origin: 90px 160px;
+}
+
+/* Natural eye blinking */
+.teddy-eye-blink {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: teddyBlink 4.2s ease-in-out infinite;
+}
+
+/* Floating ambient particles */
+.teddy-tear-drop {
+  animation: teddyTearFall 1.8s ease-in infinite;
+}
+
+.teddy-rain-drop-1 {
+  animation: teddyRain 1.2s linear infinite;
+}
+
+.teddy-rain-drop-2 {
+  animation: teddyRain 1.2s linear 0.4s infinite;
+}
+
+.teddy-rain-drop-3 {
+  animation: teddyRain 1.2s linear 0.8s infinite;
+}
+
+.teddy-float-heart {
+  animation: teddyFloatUp 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.teddy-twinkle {
+  animation: teddyTwinkle 1.4s ease-in-out infinite alternate;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.teddy-confetti {
+  animation: teddyConfetti 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes teddySadSigh {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(2px) scaleY(0.985);
+  }
+}
+
+@keyframes teddySadTilt {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateY(2px);
+  }
+  50% {
+    transform: rotate(2deg) translateY(4px);
+  }
+}
+
+@keyframes teddyHappyBob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-4px) scale(0.99, 1.02);
+  }
+}
+
+@keyframes teddyHappyHead {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes teddyPlushJump {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1.05) scaleY(0.94);
+  }
+  18% {
+    transform: translateY(-3px) scaleX(0.97) scaleY(1.03);
+  }
+  48% {
+    transform: translateY(-18px) scaleX(0.98) scaleY(1.04);
+  }
+  80% {
+    transform: translateY(0) scaleX(1.06) scaleY(0.93);
+  }
+}
+
+@keyframes teddyShadowPulse {
+  0%,
+  100% {
+    transform: scaleX(1.06);
+    opacity: 0.24;
+  }
+  48% {
+    transform: scaleX(0.72);
+    opacity: 0.12;
+  }
+}
+
+@keyframes teddyHop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-12px) scale(0.98, 1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes teddyWaveLeft {
+  from {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes teddyWaveRight {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes teddyEarWiggleL {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes teddyEarWiggleR {
+  from {
+    transform: rotate(4deg);
+  }
+  to {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes teddyBlink {
+  0%,
+  44%,
+  48%,
+  92%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  94% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes teddyTearFall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  20% {
+    opacity: 0.95;
+    transform: translateY(2px) scale(1);
+  }
+  90% {
+    opacity: 0.85;
+    transform: translateY(13px) scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.7);
+  }
+}
+
+@keyframes teddyRain {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes teddyFloatUp {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.08);
+  }
+}
+
+@keyframes teddyTwinkle {
+  0% {
+    transform: scale(0.85) rotate(-8deg);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.15) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+@keyframes teddyConfetti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-6px) rotate(16deg);
+  }
+}
+
+.teddy-speech {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border-petal);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.teddy-legend {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.teddy-legend-pill {
+  text-align: center;
+  padding: 5px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+}
+
+.teddy-legend-pill.active.sad {
+  background: var(--bg-sky);
+  border-color: var(--sky-border);
+  color: var(--sky-sad);
+}
+
+.teddy-legend-pill.active.happy {
+  background: var(--rose-pale);
+  border-color: var(--rose-ring);
+  color: var(--rose-hover);
+}
+
+.teddy-legend-pill.active.celebrate {
+  background: var(--mint-soft);
+  border-color: var(--mint-border);
+  color: var(--mint-dark);
+}

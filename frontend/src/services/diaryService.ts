@@ -1,4 +1,4 @@
-import { DiaryEntry, DiaryMap } from '../types/planner.types';
+import type { DiaryEntry, DiaryMap } from '../types/planner.types';
 import { apiRequest } from './apiClient';
 
 export const diaryService = {

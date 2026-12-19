@@ -7,26 +7,23 @@ import { AuthProvider } from './context/AuthContext';
 import { PlannerProvider } from './context/PlannerContext';
 import { ProtectedRoute } from './components/Auth/ProtectedRoute';
 import { PublicRoute } from './components/Auth/PublicRoute';
+import { DiaryLayout } from './components/Layout/DiaryLayout';
 
 import { LoginPage } from './pages/Auth/LoginPage';
 import { SignupPage } from './pages/Auth/SignupPage';
 import { ResetPasswordPage } from './pages/Auth/ResetPasswordPage';
 import { EmailVerifyPage } from './pages/Auth/EmailVerifyPage';
-
-// Temporary placeholder until we build DiaryLayout & TodayPage in Parts 3-4
-const TempWorkspacePlaceholder: React.FC = () => (
-  <div className="loading-screen">
-    <p>Dear Becoming workspace is coming next in Part 3.</p>
-  </div>
-);
+import { TodayPage } from './pages/Today/TodayPage';
+import { PlannerPage } from './pages/Planner/PlannerPage';
+import { DiaryPage } from './pages/Diary/DiaryPage';
+import { GraphsPage } from './pages/Graphs/GraphsPage';
+import { YearViewPage } from './pages/YearView/YearViewPage';
 
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
-      {/* Global auth & planner state providers */}
       <AuthProvider>
         <PlannerProvider>
-          {/* Global pastel toast notifications */}
           <ToastContainer
             position="top-center"
             autoClose={3000}
@@ -37,7 +34,7 @@ export const App: React.FC = () => {
           />
 
           <Routes>
-            {/* Public Auth Routes (redirect to /today if already logged in) */}
+            {/* Public Auth Routes */}
             <Route
               path="/login"
               element={
@@ -56,7 +53,7 @@ export const App: React.FC = () => {
             />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-            {/* Protected Email Verification OTP Route */}
+            {/* Protected Email Verification OTP */}
             <Route
               path="/email-verify"
               element={
@@ -66,19 +63,24 @@ export const App: React.FC = () => {
               }
             />
 
-            {/* Protected App Routes (will be replaced with DiaryLayout + 5 pages in Parts 3-5) */}
+            {/* Protected Dear Becoming Workspace */}
             <Route
-              path="/today"
+              path="/"
               element={
                 <ProtectedRoute>
-                  <TempWorkspacePlaceholder />
+                  <DiaryLayout />
                 </ProtectedRoute>
               }
-            />
+            >
+              <Route index element={<Navigate to="/today" replace />} />
+              <Route path="today" element={<TodayPage />} />
+              <Route path="planner" element={<PlannerPage />} />
+              <Route path="diary" element={<DiaryPage />} />
+              <Route path="graphs" element={<GraphsPage />} />
+              <Route path="year" element={<YearViewPage />} />
+            </Route>
 
-            {/* Default & Fallback Redirect */}
-            <Route path="/" element={<Navigate to="/login" replace />} />
-            <Route path="*" element={<Navigate to="/login" replace />} />
+            <Route path="*" element={<Navigate to="/today" replace />} />
           </Routes>
         </PlannerProvider>
       </AuthProvider>

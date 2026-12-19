@@ -1,4 +1,4 @@
-import { TodoItem, TodoTag } from '../types/planner.types';
+import type { TodoItem, TodoTag } from '../types/planner.types';
 import { apiRequest } from './apiClient';
 
 export const todoService = {

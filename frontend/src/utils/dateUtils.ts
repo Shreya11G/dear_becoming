@@ -47,3 +47,13 @@ export const shiftDateKey = (dateKey: string, deltaDays: number): string => {
   dt.setDate(dt.getDate() + deltaDays);
   return formatDateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
 };
+
+// Convert an ISO timestamp to a YYYY-MM-DD key using the same 5:00 AM daily rollover
+export const getEffectiveDateKeyFromIso = (isoString: string): string => {
+  const dt = new Date(isoString);
+  if (Number.isNaN(dt.getTime())) return '';
+  if (dt.getHours() < 5) {
+    dt.setDate(dt.getDate() - 1);
+  }
+  return formatDateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+};

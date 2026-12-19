@@ -56,3 +56,44 @@ export interface StreakStats {
 
 // Reactive Teddy Bear mood states (<50% sad, 50-99% happy, 100% celebrate)
 export type TeddyMood = 'sad' | 'happy' | 'celebrate';
+
+export type BadgeType = 'monthly' | 'yearly';
+
+export interface StreakBadge {
+  id?: string;
+  badgeKey: string;
+  badgeType: BadgeType;
+  label: string;
+  year: number;
+  month: number | null;
+  unlockedAt?: string;
+}
+
+export interface StreakBadgePayload {
+  badgeKey: string;
+  badgeType: BadgeType;
+  label: string;
+  year: number;
+  month: number | null;
+}
+
+export interface MonthBadgeStatus {
+  badgeKey: string;
+  label: string;
+  year: number;
+  month: number;
+  completedDays: number;
+  totalDays: number;
+  unlocked: boolean;
+  unlockedAt?: string;
+}
+
+export interface YearBadgeStatus {
+  badgeKey: string;
+  label: string;
+  year: number;
+  completedDays: number;
+  totalDays: number;
+  unlocked: boolean;
+  unlockedAt?: string;
+}

@@ -1,4 +1,4 @@
-import { DiaryMood, TodoTag } from '../types/planner.types';
+import type { DiaryMood, TodoTag } from '../types/planner.types';
 
 // Pastel tag colors available when adding a task in Planner
 export const TASK_COLORS: string[] = [

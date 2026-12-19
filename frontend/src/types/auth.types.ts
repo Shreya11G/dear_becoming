@@ -1,13 +1,13 @@
 // Supported pastel avatar preset identifiers (mapped to Lucide icons)
 export type AvatarPresetId =
-  | 'heart'
-  | 'sparkles'
-  | 'flower'
+  | 'teddy'
+  | 'blossom'
   | 'star'
-  | 'sun'
-  | 'cloud'
-  | 'moon'
-  | 'feather';
+  | 'bunny'
+  | 'kitty'
+  | 'butterfly'
+  | 'strawberry'
+  | 'bow';
 
 // Authenticated user profile returned by backend
 export interface UserData {

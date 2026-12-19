@@ -1,4 +1,4 @@
-import { AuthResponse } from '../types/auth.types';
+import type { AuthResponse } from '../types/auth.types';
 import { apiRequest } from './apiClient';
 
 export const authService = {
